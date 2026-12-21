@@ -1,0 +1,1 @@
+miniquad_add_plugin({name:'chibicode_carts',version:1,register_plugin(imports){const names=["graphics-lab","api-demo","galaxy-patrol","starbricks","skydreams"];imports.env.chibicode_cart_index=()=>names.indexOf(new URLSearchParams(location.search).get('cart')||'pong');}});

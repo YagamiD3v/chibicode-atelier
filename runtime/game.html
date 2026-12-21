@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ChibiCode — Jeu</title>
+  <style>
+    html, body { margin: 0; width: 100%; height: 100%; background: #000; overflow: hidden; }
+    body { display: grid; place-items: center; }
+    canvas { display: block; width: 240px; height: 240px; outline: none; image-rendering: pixelated; }
+  </style>
+</head>
+<body>
+  <canvas id="glcanvas" tabindex="0" aria-label="Jeu ChibiCode, flèches pour déplacer, X et C pour agir"></canvas>
+  <!-- Classic runtime isolated from React and its hot reload lifecycle. -->
+  <script>window.CHIBICODE_PICO_PROFILE = true;</script>
+  <script src="mq_js_bundle.js"></script>
+  <script src="audio.js"></script>
+  <script src="carts.js"></script>
+  <script src="editor-bridge.js"></script>
+  <script>
+    (() => {
+      const gameCanvas = document.getElementById('glcanvas');
+      gameCanvas.focus();
+      gameCanvas.addEventListener('pointerdown', () => gameCanvas.focus());
+      window.chibicodeStart();
+    })();
+  </script>
+</body>
+</html>
